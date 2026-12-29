@@ -11,6 +11,12 @@
   },
   "packageRules": [
     {
+      "description": "Monthly: Group every minor and patch update that no later rule claims",
+      "matchUpdateTypes": ["minor", "patch"],
+      "schedule": ["* * 1 * *"],
+      "groupName": "dependencies"
+    },
+    {
       "description": "Group GitHub actions updates",
       "matchDatasources": ["github-tags"],
       "matchPackageNames": ["actions/*"],
@@ -28,13 +34,6 @@
       "matchUpdateTypes": ["minor", "patch"],
       "schedule": ["* * 1 * *"],
       "groupName": "dev-dependencies"
-    },
-    {
-      "description": "Monthly: Group all standard dependency updates",
-      "matchDepTypes": ["dependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "schedule": ["* * 1 * *"],
-      "groupName": "dependencies"
     },
     {
       "description": "Infrastructure: Update Node/PNPM only every 6 months",
